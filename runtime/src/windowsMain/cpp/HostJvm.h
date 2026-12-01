@@ -92,7 +92,6 @@ struct RuntimeState {
     std::atomic<bool> isWindowFocused{false};
     std::atomic<bool> isWindowOccluded{false};
     std::atomic<int32_t> currentCursorType{0};
-    std::atomic<bool> didFirstDraw{false};
     bool isFirstFrameRendered = false;
 
     void EmitEvent(const ComposeHostEvent& event) {
