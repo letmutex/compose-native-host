@@ -3,6 +3,7 @@
 #include <imm.h>
 
 #define WM_COMPOSE_UPDATE_IME (WM_APP + 100)
+static constexpr wchar_t kFirstDrawLoggedProp[] = L"ComposeNativeHostDidFirstDraw";
 
 static void RequestRenderTick(const std::shared_ptr<RuntimeState>& state) {
     {
@@ -70,9 +71,6 @@ static bool HandleSize(const std::shared_ptr<RuntimeState>& state, WPARAM wParam
 }
 
 static bool HandlePaint(const std::shared_ptr<RuntimeState>& state) {
-    if (state && !state->didFirstDraw.exchange(true)) {
-        logPhaseTiming("Native Window First Draw");
-    }
     RequestRenderTick(state);
     return false;
 }
@@ -326,7 +324,20 @@ static bool HandleIme(const std::shared_ptr<RuntimeState>& state, HWND hwnd, UIN
     return true;
 }
 
+void HandleFirstDrawLogging(HWND hwnd, UINT message) {
+    if (message == WM_PAINT) {
+        if (IsWindowVisible(hwnd) && GetPropW(hwnd, kFirstDrawLoggedProp) == nullptr) {
+            SetPropW(hwnd, kFirstDrawLoggedProp, reinterpret_cast<HANDLE>(static_cast<intptr_t>(1)));
+            logPhaseTiming("Native Window First Draw");
+        }
+    } else if (message == WM_NCDESTROY) {
+        RemovePropW(hwnd, kFirstDrawLoggedProp);
+    }
+}
+
 bool ComposeRuntimeHandleMessage(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam) {
+    HandleFirstDrawLogging(hwnd, message);
+
     auto state = HostJvm::Get().GetRuntimeByHwnd(hwnd);
     if (!state) return false;
 
