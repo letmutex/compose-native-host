@@ -435,7 +435,7 @@ private fun patchWindowsCfgForSharedLibrary(
     
     val runtimeModeIndex = lines.indexOfFirst { it.startsWith("runtime.mode=") }
     val dllFile = additionalBundleContents.firstOrNull()?.files?.firstOrNull { it.name.endsWith(".dll") }
-    val dllName = dllFile?.name ?: "libcompose-native-host-runtime.dll"
+    val dllName = dllFile?.name ?: defaultWindowsSharedLibraryFileName
     
     if (runtimeModeIndex == -1) {
         lines.add(0, "[Runtime]")

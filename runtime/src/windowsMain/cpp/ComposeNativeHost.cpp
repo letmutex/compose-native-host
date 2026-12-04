@@ -172,7 +172,7 @@ static bool InitializeSharedLibraryRuntime(const ComposeRuntimeStartup& startup)
         if (lastSlash != std::wstring::npos) {
             exeDir = exeDir.substr(0, lastSlash);
         }
-        std::wstring libName = startup.libraryName.empty() ? L"libcompose-native-host-runtime.dll" : startup.libraryName;
+        std::wstring libName = startup.libraryName.empty() ? L"compose-native-host-runtime.dll" : startup.libraryName;
 
         std::wstring nativePath = exeDir + L"\\native\\" + libName;
         DWORD attribs = GetFileAttributesW(nativePath.c_str());

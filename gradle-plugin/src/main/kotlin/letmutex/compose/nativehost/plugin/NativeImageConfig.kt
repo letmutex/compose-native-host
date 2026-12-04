@@ -31,6 +31,9 @@ data class NativeImageExperimentConfig(
 )
 
 internal const val sharedLibraryBindMainSymbol = "composeNativeHostRuntimeBindMain"
+internal const val defaultWindowsSharedLibraryBaseName = "compose-native-host-runtime"
+internal const val defaultMacOsSharedLibraryBaseName = "libcompose-native-host-runtime"
+internal const val defaultWindowsSharedLibraryFileName = "$defaultWindowsSharedLibraryBaseName.dll"
 
 internal enum class NativeImageSharedLibraryFlavor(
     val taskSuffix: String,
