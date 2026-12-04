@@ -260,7 +260,7 @@ fun configureStageNativeAppBundle(
                             appendLine("[Runtime]")
                             appendLine("runtime.mode=sharedLibrary")
                             val dllFile = additionalBundleContents.firstOrNull()?.files?.firstOrNull { it.name.endsWith(".dll") }
-                            val dllName = dllFile?.name ?: "libcompose-native-host-runtime.dll"
+                            val dllName = dllFile?.name ?: defaultWindowsSharedLibraryFileName
                             appendLine("runtime.library=native/$dllName")
                         }
                         appendLine("[JavaOptions]")

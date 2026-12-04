@@ -97,7 +97,7 @@ struct ComposeRuntimeStartup {
 
     /// Helper to create a Shared Library (GraalVM) startup configuration.
     static ComposeRuntimeStartup SharedLibrary(
-        const std::wstring& libraryName = L"libcompose-native-host-runtime.dll",
+        const std::wstring& libraryName = L"compose-native-host-runtime.dll",
         const std::wstring& libraryPath = L""
     );
 };

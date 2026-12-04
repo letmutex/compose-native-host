@@ -92,9 +92,16 @@ abstract class ComposeNativeHostNativeImageExtension
         val bundleExtraBuildArgs: ListProperty<String> = objects.listProperty(String::class.java)
 
         init {
+            val isWindows = System.getProperty("os.name").lowercase(Locale.US).contains("win")
             helperSourcesDir.convention(project.layout.projectDirectory.dir("src/graalInterop/java"))
             helperResourcesDir.convention(project.layout.projectDirectory.dir("src/graalInterop/resources"))
-            sharedLibraryBaseName.convention("libcompose-native-host-runtime")
+            sharedLibraryBaseName.convention(
+                if (isWindows) {
+                    defaultWindowsSharedLibraryBaseName
+                } else {
+                    defaultMacOsSharedLibraryBaseName
+                },
+            )
             jniConfigPackages.value(listOf("org/jetbrains/skia/", "org/jetbrains/skiko/"))
             jniConfigTypes.value(
                 listOf(
@@ -117,7 +124,6 @@ abstract class ComposeNativeHostNativeImageExtension
                     "composeResources/.*",
                 ),
             )
-            val isWindows = System.getProperty("os.name").lowercase(Locale.US).contains("win")
             collectedSharedLibraryPatterns.value(
                 if (isWindows) {
                     listOf(".*skiko-windows-.*\\.dll")

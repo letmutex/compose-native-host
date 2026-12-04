@@ -63,7 +63,7 @@ enum class ComposeRuntimeStartupMode {
 struct ComposeRuntimeStartup {
     // The startup backend mode (JVM or Shared Library).
     ComposeRuntimeStartupMode mode = ComposeRuntimeStartupMode::Jvm;
-    // For SharedLibrary mode: the filename of the shared library (e.g. L"libcompose-native-host-runtime.dll").
+    // For SharedLibrary mode: the filename of the shared library (e.g. L"compose-native-host-runtime.dll").
     std::wstring libraryName = L"";
     // For SharedLibrary mode: the optional absolute/relative library path to load explicitly.
     std::wstring libraryPath = L"";
@@ -77,7 +77,7 @@ struct ComposeRuntimeStartup {
 
     // Helper to create a Shared Library (GraalVM) startup configuration.
     static ComposeRuntimeStartup SharedLibrary(
-        const std::wstring& libraryName = L"libcompose-native-host-runtime.dll",
+        const std::wstring& libraryName = L"compose-native-host-runtime.dll",
         const std::wstring& libraryPath = L""
     ) {
         ComposeRuntimeStartup startup;

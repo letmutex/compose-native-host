@@ -101,8 +101,9 @@ composeNativeHost {
         // Optional helper resources dir. Defaults to "src/graalInterop/resources".
         helperResourcesDir.set(layout.projectDirectory.dir("src/graalInterop/resources"))
 
-        // Optional output shared library base name. Defaults to "libcompose-native-host-runtime".
-        sharedLibraryBaseName.set("libcompose-native-host-runtime")
+        // Optional output shared library base name.
+        // Defaults to "compose-native-host-runtime" on Windows and "libcompose-native-host-runtime" on macOS.
+        // sharedLibraryBaseName.set("my-app-runtime")
 
         // Optional package prefixes scanned from the packaged app jar for generated JNI config.
         jniConfigPackages.addAll(
