@@ -8,7 +8,7 @@ On Windows, the architecture mirrors the macOS structure but replaces Apple-spec
 
 1. **Host App (`windowsMain/cpp`)**: Written in C++, this component registers a Win32 window class, instantiates the main `HWND`, and implements the classic Win32 message loop (`GetMessage` / `DispatchMessage`).
 2. **GPU Rendering**: Utilizes Direct3D 12. The C++ renderer sets up the D3D12 device, command queue, and swapchain, drawing onto the window.
-3. **Bridge (`windowsMain/native`)**: A JNI bridge compiled into `bridge.dll` that links the C++ host to the Kotlin/JVM application.
+3. **Bridge (`windowsMain/native`)**: A JNI bridge compiled into `compose-native-host-bridge.dll` that links the C++ host to the Kotlin/JVM application.
 4. **Kotlin Runtime (`desktopMain`)**: Intersects window size/DPI scale metrics, converts Win32 mouse/keyboard inputs into Compose inputs, and binds the Direct3D 12 device context using Skiko's `DirectContext.makeDirect3D`.
 
 ---
@@ -58,7 +58,7 @@ The following platform-specific tasks are registered on Windows hosts:
 
 | Task Name | Description |
 |---|---|
-| `windowsStageAppBundle` | Stages the launcher `.exe`, `.cfg`, and `native/bridge.dll` along with JVM libraries into `build/native-app/windows/`. |
+| `windowsStageAppBundle` | Stages the launcher `.exe`, `.cfg`, and `native/compose-native-host-bridge.dll` along with JVM libraries into `build/native-app/windows/`. |
 | `windowsRun` | Launches the staged Windows application directly. |
 | `windowsExtractHostSources` | Extracts the C++ host template sources into `build/generated/`. |
 | `windowsBuildLauncher` | Compiles the C++ launcher executable linking against DirectX libraries. |

@@ -85,9 +85,9 @@ fun createNativeLauncherConfig(
         },
         extractedSourcesDir = extractedSourcesDir,
         bridgeLibraryFile = if (hostOsPrefix == "windows") {
-            project.layout.buildDirectory.file("native/bridge.dll").get().asFile
+            project.layout.buildDirectory.file("native/$nativeBridgeWindowsFileName").get().asFile
         } else {
-            project.layout.buildDirectory.file("native/libcompose-native-host.dylib").get().asFile
+            project.layout.buildDirectory.file("native/$nativeBridgeMacOsFileName").get().asFile
         },
         bridgeModuleFile = project.layout.buildDirectory.file("native/$nativeBridgeModuleName.swiftmodule").get().asFile,
         generatedSwiftSourcesDir =
@@ -145,9 +145,9 @@ fun createNativeBundleConfig(
         codeSignIdentity = if (hostOsPrefix == "windows") "" else extension.macos.codeSignIdentity.requireValue("composeNativeHost.macos.codeSignIdentity"),
         jvmTargetName = jvmTargetName,
         nativeBridgeFile = if (hostOsPrefix == "windows") {
-            project.layout.buildDirectory.file("native/bridge.dll").get().asFile
+            project.layout.buildDirectory.file("native/$nativeBridgeWindowsFileName").get().asFile
         } else {
-            project.layout.buildDirectory.file("native/libcompose-native-host.dylib").get().asFile
+            project.layout.buildDirectory.file("native/$nativeBridgeMacOsFileName").get().asFile
         },
         patchedRuntimeClasspathDir =
             project.layout.buildDirectory.dir("generated/compose-native-host/runtime-classpath/$bundleName").get().asFile,

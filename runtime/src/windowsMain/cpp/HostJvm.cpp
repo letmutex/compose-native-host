@@ -182,13 +182,15 @@ std::string HostJvm::ResolveBridgePath() {
         exeDir = exeDir.substr(0, lastSlash);
     }
 
-    std::wstring dllPath = exeDir + L"\\native\\bridge.dll";
+    constexpr wchar_t kBridgeLibraryFileName[] = L"compose-native-host-bridge.dll";
+
+    std::wstring dllPath = exeDir + L"\\native\\" + kBridgeLibraryFileName;
     DWORD attribs = GetFileAttributesW(dllPath.c_str());
     if (attribs != INVALID_FILE_ATTRIBUTES) {
         return WideToUtf8(dllPath);
     }
 
-    dllPath = exeDir + L"\\bridge.dll";
+    dllPath = exeDir + L"\\" + kBridgeLibraryFileName;
     attribs = GetFileAttributesW(dllPath.c_str());
     if (attribs != INVALID_FILE_ATTRIBUTES) {
         return WideToUtf8(dllPath);

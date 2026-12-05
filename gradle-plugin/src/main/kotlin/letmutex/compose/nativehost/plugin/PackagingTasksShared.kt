@@ -190,7 +190,6 @@ fun configureStageNativeAppBundle(
         from(bundleConfig.nativeBridgeFile) {
             if (hostOsPrefix == "windows") {
                 into("native")
-                rename { "bridge.dll" }
             } else {
                 into("Contents/Resources/native")
             }
@@ -264,7 +263,7 @@ fun configureStageNativeAppBundle(
                             appendLine("runtime.library=native/$dllName")
                         }
                         appendLine("[JavaOptions]")
-                        appendLine("java-options=-Dcompose.native.host.bridge.path=\$APPDIR\\native\\bridge.dll")
+                        appendLine("java-options=-Dcompose.native.host.bridge.path=\$APPDIR\\native\\$nativeBridgeWindowsFileName")
                         bundleConfig.jvmArgs.forEach { arg ->
                             appendLine("java-options=$arg")
                         }

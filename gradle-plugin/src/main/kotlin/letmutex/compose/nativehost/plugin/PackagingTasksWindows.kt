@@ -193,7 +193,7 @@ fun configureWindowsNativeBridge(
                 append("\" ")
                 append("/link /nologo ")
                 append("/IMPLIB:\"")
-                append(File(objDir, "bridge.lib").absolutePath)
+                append(File(objDir, config.bridgeLibraryFile.nameWithoutExtension + ".lib").absolutePath)
                 append("\"")
             }
             commandLine("cmd.exe", "/c", compileCmd)

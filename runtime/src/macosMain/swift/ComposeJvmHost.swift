@@ -360,12 +360,13 @@ final class ComposeJvmHost {
         if let value = environment["COMPOSE_NATIVE_HOST_BRIDGE_PATH"], !value.isEmpty {
             return value
         }
+        let bridgeLibraryFileName = "libcompose-native-host-bridge.dylib"
         let candidatePaths: [String?] = [
             Bundle.main.resourceURL?
-                .appendingPathComponent("native/libcompose-native-host.dylib")
+                .appendingPathComponent("native/\(bridgeLibraryFileName)")
                 .path,
             Bundle.main.bundleURL
-                .appendingPathComponent("Contents/Resources/native/libcompose-native-host.dylib")
+                .appendingPathComponent("Contents/Resources/native/\(bridgeLibraryFileName)")
                 .path,
         ]
         return candidatePaths.first {

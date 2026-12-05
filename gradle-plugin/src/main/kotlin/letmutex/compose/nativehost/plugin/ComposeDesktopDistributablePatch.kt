@@ -30,7 +30,7 @@ internal fun patchComposeDesktopBundle(
     executableFile.setExecutable(true)
 
     val bundledBridgeFile = if (hostOsPrefix == "windows") {
-        File(appBundle, "native/bridge.dll")
+        File(appBundle, "native/${bundleConfig.nativeBridgeFile.name}")
     } else {
         File(appBundle, "Contents/Resources/native/${bundleConfig.nativeBridgeFile.name}")
     }
