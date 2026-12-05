@@ -216,18 +216,18 @@ internal object WindowsNativeBridgeLoader {
                             ?.takeIf { it.isNotBlank() }
                 if (explicitPath == null) {
                     // Under GraalVM Native Image (sharedLibrary runtime mode on Windows), system properties and environment 
-                    // variables are typically not passed or resolved automatically. Fall back to locating bridge.dll relative
+                    // variables are typically not passed or resolved automatically. Fall back to locating compose-native-host-bridge.dll relative
                     // to the running host process's executable path.
                     val command = ProcessHandle.current().info().command().orElse(null)
                     if (command != null) {
                         val exeFile = java.io.File(command)
                         val exeDir = exeFile.parentFile
                         if (exeDir != null) {
-                            val nativeBridge = java.io.File(exeDir, "native/bridge.dll")
+                            val nativeBridge = java.io.File(exeDir, "native/$BRIDGE_LIBRARY_FILE_NAME")
                             if (nativeBridge.exists()) {
                                 explicitPath = nativeBridge.absolutePath
                             } else {
-                                val flatBridge = java.io.File(exeDir, "bridge.dll")
+                                val flatBridge = java.io.File(exeDir, BRIDGE_LIBRARY_FILE_NAME)
                                 if (flatBridge.exists()) {
                                     explicitPath = flatBridge.absolutePath
                                 }
@@ -249,4 +249,5 @@ internal object WindowsNativeBridgeLoader {
 
     private const val BRIDGE_PATH_PROPERTY = "compose.native.host.bridge.path"
     private const val BRIDGE_PATH_ENV = "COMPOSE_NATIVE_HOST_BRIDGE_PATH"
+    private const val BRIDGE_LIBRARY_FILE_NAME = "compose-native-host-bridge.dll"
 }

@@ -8,7 +8,9 @@ import org.gradle.api.Project
 import org.gradle.jvm.tasks.Jar
 
 internal const val nativeBridgeModuleName = "ComposeNativeHost"
-internal const val nativeBridgeLibraryName = "compose-native-host"
+internal const val nativeBridgeLibraryName = "compose-native-host-bridge"
+internal const val nativeBridgeWindowsFileName = "$nativeBridgeLibraryName.dll"
+internal const val nativeBridgeMacOsFileName = "lib$nativeBridgeLibraryName.dylib"
 internal const val nativeHostJvmArgsTypeName = "ComposeNativeHostJvmArgs"
 
 internal fun resolveMainClass(project: Project, extension: ComposeNativeHostPluginExtension): String {
