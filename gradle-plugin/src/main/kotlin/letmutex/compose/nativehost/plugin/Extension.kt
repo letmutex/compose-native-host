@@ -76,7 +76,7 @@ abstract class ComposeNativeHostNativeImageExtension
         val helperResourcesDir: DirectoryProperty = objects.directoryProperty()
         /** Basename for the produced shared library without platform extension. */
         val sharedLibraryBaseName: Property<String> = objects.property(String::class.java)
-        /** Additional jar entry prefixes scanned when generating JNI metadata from the packaged app jar. */
+        /** Additional Java package names scanned when generating JNI metadata from the packaged app jar. */
         val jniConfigPackages: ListProperty<String> = objects.listProperty(String::class.java)
         /** Additional fully qualified class names that should always be included in generated JNI metadata. */
         val jniConfigTypes: ListProperty<String> = objects.listProperty(String::class.java)
@@ -102,11 +102,9 @@ abstract class ComposeNativeHostNativeImageExtension
                     defaultMacOsSharedLibraryBaseName
                 },
             )
-            jniConfigPackages.value(listOf("org/jetbrains/skia/", "org/jetbrains/skiko/"))
+            jniConfigPackages.value(listOf("org.jetbrains.skia", "org.jetbrains.skiko"))
             jniConfigTypes.value(
                 listOf(
-                    "letmutex.compose.nativehost.internal.NativeFrameState",
-                    "letmutex.compose.nativehost.internal.MacOsComposeBridgeBindings",
                     "java.io.OutputStream",
                     "java.lang.Boolean",
                     "java.lang.Float",

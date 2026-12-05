@@ -1,0 +1,11 @@
+[
+  {
+    "name": "letmutex.compose.nativehost.internal.WindowsComposeBridgeBindings",
+    "allDeclaredMethods": true,
+    "allPublicMethods": true,
+    "allDeclaredConstructors": true,
+    "allPublicConstructors": true,
+    "allDeclaredFields": true,
+    "allPublicFields": true
+  }
+]

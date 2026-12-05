@@ -187,55 +187,82 @@ fun registerNativeImageGenerateJniConfigTask(
         outputs.file(config.generatedJniConfigFile)
 
         doLast {
-            val classNames = linkedSetOf<String>()
-            ZipFile(config.filteredComposeUberJarFile).use { zipFile ->
-                val entries = zipFile.entries()
-                while (entries.hasMoreElements()) {
-                    val entry = entries.nextElement()
-                    val entryName = entry.name
-                    if (!entryName.endsWith(".class")) {
-                        continue
-                    }
-                    if (config.generatedJniConfigPackages.none(entryName::startsWith)) {
-                        continue
-                    }
-                    val className =
-                        entryName
-                            .removeSuffix(".class")
-                            .replace('/', '.')
-                    if (className.endsWith("package-info") || className.endsWith("module-info")) {
-                        continue
-                    }
-                    classNames += className
-                }
-            }
-
-            val entries =
-                buildList {
-                    add(
-                        """  {"name":"letmutex.compose.nativehost.internal.NativeFrameState","fields":[{"name":"windowInfo"},{"name":"eventCount"},{"name":"records"},{"name":"texts"}],"allDeclaredMethods":true,"allPublicMethods":true,"allDeclaredConstructors":true,"allPublicConstructors":true}""",
-                    )
-                    add(jniConfigEntry("letmutex.compose.nativehost.internal.MacOsComposeBridgeBindings"))
-                    config.generatedJniConfigTypes
-                        .filterNot {
-                            it == "letmutex.compose.nativehost.internal.NativeFrameState" ||
-                                it == "letmutex.compose.nativehost.internal.MacOsComposeBridgeBindings"
-                        }.forEach { className ->
-                            add(jniConfigEntry(className))
-                        }
-                    classNames
-                        .filterNot { it in config.generatedJniConfigTypes }
-                        .forEach { className ->
-                            add(jniConfigEntry(className))
-                        }
-                }
+            val classNames =
+                collectJniConfigClassNames(
+                    jarFile = config.filteredComposeUberJarFile,
+                    packages = config.generatedJniConfigPackages,
+                )
 
             config.generatedJniConfigFile.parentFile.mkdirs()
             config.generatedJniConfigFile.writeText(
-                entries.joinToString(prefix = "[\n", separator = ",\n", postfix = "\n]\n"),
+                renderJniConfigJson(
+                    configuredTypes = config.generatedJniConfigTypes,
+                    scannedClassNames = classNames,
+                ),
             )
         }
     }
+
+private fun normalizeJniConfigPackagePrefix(packageName: String): String? {
+    val trimmed = packageName.trim().trim('.', '/')
+    if (trimmed.isEmpty()) {
+        return null
+    }
+    return trimmed.replace('.', '/') + "/"
+}
+
+private fun collectJniConfigClassNames(
+    jarFile: File,
+    packages: List<String>,
+): Set<String> {
+    val normalizedPrefixes = packages.mapNotNull(::normalizeJniConfigPackagePrefix)
+    if (normalizedPrefixes.isEmpty()) {
+        return emptySet()
+    }
+    val classNames = sortedSetOf<String>()
+    ZipFile(jarFile).use { zipFile ->
+        val entries = zipFile.entries()
+        while (entries.hasMoreElements()) {
+            val entry = entries.nextElement()
+            val entryName = entry.name
+            if (!entryName.endsWith(".class")) {
+                continue
+            }
+            if (normalizedPrefixes.none(entryName::startsWith)) {
+                continue
+            }
+            val className =
+                entryName
+                    .removeSuffix(".class")
+                    .replace('/', '.')
+            if (className.endsWith("package-info") || className.endsWith("module-info")) {
+                continue
+            }
+            classNames += className
+        }
+    }
+    return classNames
+}
+
+private fun renderJniConfigJson(
+    configuredTypes: List<String>,
+    scannedClassNames: Collection<String>,
+): String {
+    val allTypes = linkedSetOf<String>()
+    configuredTypes
+        .asSequence()
+        .map(String::trim)
+        .filter(String::isNotEmpty)
+        .forEach(allTypes::add)
+    scannedClassNames.forEach(allTypes::add)
+
+    if (allTypes.isEmpty()) {
+        return "[]\n"
+    }
+    return allTypes
+        .map { className -> jniConfigEntry(className) }
+        .joinToString(prefix = "[\n", separator = ",\n", postfix = "\n]\n")
+}
 
 internal fun registerNativeImageBuildSharedLibraryTask(
     project: Project,

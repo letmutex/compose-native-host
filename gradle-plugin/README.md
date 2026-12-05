@@ -105,14 +105,9 @@ composeNativeHost {
         // Defaults to "compose-native-host-runtime" on Windows and "libcompose-native-host-runtime" on macOS.
         // sharedLibraryBaseName.set("my-app-runtime")
 
-        // Optional package prefixes scanned from the packaged app jar for generated JNI config.
-        jniConfigPackages.addAll(
-            listOf(
-                "org/jetbrains/skia/",
-                "org/jetbrains/skiko/",
-                "com/example/",
-            ),
-        )
+        // Optional extra Java package names scanned from the packaged app jar for generated JNI config.
+        // Default packages already include org.jetbrains.skia and org.jetbrains.skiko.
+        jniConfigPackages.add("com.example")
 
         // Optional extra fully qualified class names always added to generated JNI config.
         jniConfigTypes.addAll(

@@ -1,0 +1,15 @@
+[
+  {
+    "name": "letmutex.compose.nativehost.internal.NativeFrameState",
+    "fields": [
+      { "name": "windowInfo" },
+      { "name": "eventCount" },
+      { "name": "records" },
+      { "name": "texts" }
+    ],
+    "allDeclaredMethods": true,
+    "allPublicMethods": true,
+    "allDeclaredConstructors": true,
+    "allPublicConstructors": true
+  }
+]
