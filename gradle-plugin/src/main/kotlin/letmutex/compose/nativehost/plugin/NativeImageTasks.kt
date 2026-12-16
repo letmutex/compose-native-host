@@ -13,6 +13,14 @@ import org.gradle.api.tasks.Exec
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.jvm.tasks.Jar
 
+// On Windows, redirected JVM streams can use the system code page even after chcp 65001.
+private val graalToolOutputArgs =
+    if (hostOsPrefix == "windows") {
+        listOf("-J-Dstdout.encoding=UTF-8", "-J-Dstderr.encoding=UTF-8")
+    } else {
+        emptyList()
+    }
+
 fun createNativeImageExperimentConfig(
     project: Project,
     extension: ComposeNativeHostPluginExtension,
@@ -140,6 +148,7 @@ fun registerNativeImageCompileInteropJavaTask(
             commandLine(
                 buildList {
                     add("$graalHome/bin/javac")
+                    addAll(graalToolOutputArgs)
                     add("-encoding")
                     add("UTF-8")
                     add("--add-modules")
@@ -308,6 +317,7 @@ internal fun registerNativeImageBuildSharedLibraryTask(
             }
 
             val argsList = buildList {
+                addAll(graalToolOutputArgs)
                 add("--shared")
                 add("--no-fallback")
                 add("-H:+ReportExceptionStackTraces")
