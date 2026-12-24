@@ -11,6 +11,8 @@ import org.gradle.api.tasks.TaskProvider
 class ComposeNativeHostPlugin : Plugin<Project> {
     override fun apply(project: Project) {
         val extension = createExtension(project)
+        if (hostOsPrefix == null) return
+
         val buildNativeLauncher = registerBuildNativeLauncherTask(project)
         val buildNativeBridge = registerBuildNativeBridgeTask(project)
         val stageNativeAppBundle = registerStageNativeAppBundleTask(project)

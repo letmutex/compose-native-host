@@ -7,8 +7,15 @@ enum class ComposeNativeHostTargetRuntime {
     SharedLibrary,
 }
 
-internal val hostOsPrefix: String
-    get() = if (System.getProperty("os.name").lowercase(Locale.US).contains("win")) "windows" else "macos"
+internal val hostOsPrefix: String?
+    get() {
+        val os = System.getProperty("os.name").lowercase(Locale.US)
+        return when {
+            os.startsWith("windows") -> "windows"
+            os.startsWith("mac") || os == "darwin" -> "macos"
+            else -> null
+        }
+    }
 
 internal val ComposeNativeHostTargetRuntime.plistValue: String
     get() =
@@ -18,9 +25,11 @@ internal val ComposeNativeHostTargetRuntime.plistValue: String
         }
 
 internal val ComposeNativeHostTargetRuntime.taskPrefix: String
-    get() =
-        when (this) {
-            ComposeNativeHostTargetRuntime.Jvm -> hostOsPrefix
-            ComposeNativeHostTargetRuntime.SharedLibrary -> "${hostOsPrefix}NativeImage"
+    get() {
+        val prefix = checkNotNull(hostOsPrefix)
+        return when (this) {
+            ComposeNativeHostTargetRuntime.Jvm -> prefix
+            ComposeNativeHostTargetRuntime.SharedLibrary -> "${prefix}NativeImage"
         }
+    }
 

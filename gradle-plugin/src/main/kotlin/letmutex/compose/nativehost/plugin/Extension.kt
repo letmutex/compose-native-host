@@ -1,6 +1,5 @@
 package letmutex.compose.nativehost.plugin
 
-import java.util.Locale
 import org.gradle.api.GradleException
 import org.gradle.api.Project
 import org.gradle.api.file.ConfigurableFileCollection
@@ -92,7 +91,7 @@ abstract class ComposeNativeHostNativeImageExtension
         val bundleExtraBuildArgs: ListProperty<String> = objects.listProperty(String::class.java)
 
         init {
-            val isWindows = System.getProperty("os.name").lowercase(Locale.US).contains("win")
+            val isWindows = hostOsPrefix == "windows"
             helperSourcesDir.convention(project.layout.projectDirectory.dir("src/graalInterop/java"))
             helperResourcesDir.convention(project.layout.projectDirectory.dir("src/graalInterop/resources"))
             sharedLibraryBaseName.convention(
