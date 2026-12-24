@@ -19,6 +19,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - platform: Linux
+            runner: ubuntu-latest
+            gradle_command: ./gradlew
+            publish_tasks: :runtime:publishLinuxPublicationToMavenCentralRepository
           - platform: Windows
             runner: windows-latest
             gradle_command: .\gradlew.bat
